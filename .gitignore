@@ -1,3 +1,37 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# C/C++ compiled files
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.exe
+
+# ESP32 credentials
+secrets.h
+credentials.h
+
+# React / Vite
+dist/
+dist-ssr/
+*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# MQTT persistence (if used later)
+aedes-persistence/
+
 # Logs
 logs
 *.log
