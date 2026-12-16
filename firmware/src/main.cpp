@@ -4,14 +4,19 @@
 #include "secrets.h"
 
 // Η IP του υπολογιστή που φιλοξενεί τον Aedes - αργότερα θα αντικαταστήσουμε την IP με ένα domain name:
-// const char *mqttServer = "10.46.209.241"; // mobile hotspot
-const char *mqttServer = "192.168.2.5";  // home wifi
-const int mqttPort = 1883;                // Η θύρα του MQTT broker
+const char *mqttServer = "10.46.209.241"; // mobile hotspot
+// const char *mqttServer = "192.168.2.5"; // home wifi
+const int mqttPort = 1883; // Η θύρα του MQTT broker
 
 WiFiClient wifiClient;               // Διαχειρίζεται την TCP σύνδεση.
 PubSubClient mqttClient(wifiClient); // Διαχειρίζεται το πρωτόκολλο MQTT χρησιμοποιώντας την TCP σύνδεση.
 
-const int ledPin = 2;
+const int builtInLed = 2;
+const int pin18 = 18;
+const int pin19 = 19;
+const int pin23 = 23;
+const int pin25 = 25;
+const int pin26 = 26;
 
 void callback(char *topic, byte *payload, unsigned int length)
 {
@@ -20,22 +25,81 @@ void callback(char *topic, byte *payload, unsigned int length)
 
   Serial.print("Message: ");
 
+  String message = "";
+
   // εδώ παραλαμβάνουμε το message payload που στέλνει ως buffer ο broker
   for (unsigned int i = 0; i < length; i++)
   {
-    Serial.print((char)payload[i]);
+    message += (char)payload[i];
   }
 
-  Serial.println();
-  // ⚠️ εδω κάνουμε toggle το pin
-  digitalWrite(ledPin, !digitalRead(ledPin));
+  Serial.println(message);
+
+  // Επιλέγουμε το GPIO ανάλογα με το topic του MQTT μηνύματος
+  int selectedPin;
+
+  if (String(topic) == "esp32/led/builtin")
+  {
+    selectedPin = builtInLed;
+  }
+  else if (String(topic) == "esp32/gpio/18")
+  {
+    selectedPin = pin18;
+  }
+  else if (String(topic) == "esp32/gpio/19")
+  {
+    selectedPin = pin19;
+  }
+  else if (String(topic) == "esp32/gpio/23")
+  {
+    selectedPin = pin23;
+  }
+  else if (String(topic) == "esp32/gpio/25")
+  {
+    selectedPin = pin25;
+  }
+  else if (String(topic) == "esp32/gpio/26")
+  {
+    selectedPin = pin26;
+  }
+  else
+  {
+    return;
+  }
+
+  if (message == "ON")
+  {
+    digitalWrite(selectedPin, HIGH);
+  }
+  else if (message == "OFF")
+  {
+    digitalWrite(selectedPin, LOW);
+  }
+  else if (message == "TOGGLE")
+  {
+    // ⚠️ εδω κάνουμε toggle το pin
+    digitalWrite(selectedPin, !digitalRead(selectedPin));
+  }
 }
 
 void setup()
 {
   Serial.begin(115200);
-  pinMode(ledPin, OUTPUT);
-  digitalWrite(ledPin, LOW); // ξεκινάμε με κλειστό το λαμπάκι
+  // Ορίζουμε τα GPIO ως ψηφιακές εξόδους
+  pinMode(builtInLed, OUTPUT);
+  pinMode(pin18, OUTPUT);
+  pinMode(pin19, OUTPUT);
+  pinMode(pin23, OUTPUT);
+  pinMode(pin25, OUTPUT);
+  pinMode(pin26, OUTPUT);
+
+  // Αρχική κατάσταση όλων των εξόδων
+  digitalWrite(builtInLed, LOW);
+  digitalWrite(pin18, LOW);
+  digitalWrite(pin19, LOW);
+  digitalWrite(pin23, LOW);
+  digitalWrite(pin25, LOW);
+  digitalWrite(pin26, LOW);
 
   WiFi.begin(ssid, password);
 
@@ -56,7 +120,12 @@ void setup()
   if (mqttClient.connect("ESP32-01")) // Επιχειρεί σύνδεση στον broker. Το ESP32-01 είναι το μοναδικό Client ID της συσκευής. Εδω οριζουμε πρώτη φορά πως θα λέγετε η συσκευή μας
   {
     Serial.println("MQTT connected");
-    mqttClient.subscribe("hello");
+    mqttClient.subscribe("esp32/led/builtin");
+    mqttClient.subscribe("esp32/gpio/18");
+    mqttClient.subscribe("esp32/gpio/19");
+    mqttClient.subscribe("esp32/gpio/23");
+    mqttClient.subscribe("esp32/gpio/25");
+    mqttClient.subscribe("esp32/gpio/26");
   }
   else
   {
