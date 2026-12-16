@@ -29,6 +29,9 @@ dist-ssr/
 .env.*
 !.env.example
 
+build/
+dist/
+
 # MQTT persistence (if used later)
 aedes-persistence/
 

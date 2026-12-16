@@ -1,6 +1,8 @@
 // backend\src\app.ts
 
 import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cors from "cors";
 import { broker } from "./mqtt/broker.js";
 
@@ -9,8 +11,8 @@ export const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (_req, res) => {
-  res.send("Hello World!");
+app.get("/health", (_req, res) => {
+  res.send("ok");
 });
 
 app.post("/api/mqtt/gpio/:pin", (req, res) => {
@@ -34,8 +36,7 @@ app.post("/api/mqtt/gpio/:pin", (req, res) => {
   }
 
   // Δημιουργούμε δυναμικά το MQTT topic ανάλογα με το pin
-  const topic =
-    pin === "builtin" ? "esp32/led/builtin" : `esp32/gpio/${pin}`;
+  const topic = pin === "builtin" ? "esp32/led/builtin" : `esp32/gpio/${pin}`;
 
   // Δημοσιεύουμε το μήνυμα στον MQTT broker
   broker.publish(
@@ -59,20 +60,18 @@ app.post("/api/mqtt/gpio/:pin", (req, res) => {
   );
 });
 
+// Δημιουργούμε το __dirname επειδή χρησιμοποιούμε ES Modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-// το κρατάω γιατί είναι η πρώτη πιο απλή μορφή ως παράδειγμα σύνταξης
-// app.post("/api/mqtt/hello", (_req, res) => {
-//   broker.publish(
-//     {
-//       cmd: "publish", // command
-//       topic: "esp32/led/builtin",
-//       payload: Buffer.from("TOGGLE"), //	Το μήνυμα. Buffer.from() μετατρέπει το string σε bytes, ώστε να μεταδοθεί μέσω MQTT
-//       qos: 0, // Επίπεδο εγγύησης παράδοσης
-//       retain: false, // Αν θα διατηρηθεί το τελευταίο μήνυμα στον broker
-//       dup: false, // Αν το packet επισημαίνεται ως αναμετάδοση
-//     },
-//     () => {
-//       res.send("Message published"); //HTTP απάντηση σε αυτόν που έκανε το HTTP request, δηλαδή στο React
-//     },
-//   );
-// });
+// Ο φάκελος που περιέχει το production build του React
+const publicPath = path.join(__dirname, "../dist");
+
+// Σερβίρουμε τα στατικά αρχεία του frontend
+app.use(express.static(publicPath));
+
+// Αυτό είναι για να σερβίρει το index.html του frontend
+// όταν ο χρήστης επισκέπτεται frontend route.
+app.get(/^\/(?!api|api-docs).*/, (_req, res) => {
+  res.sendFile(path.join(publicPath, "index.html"));
+});

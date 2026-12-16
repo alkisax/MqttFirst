@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "postbuild": "rm -rf ../backend/dist && cp -r dist ../backend/dist",
     "preview": "vite preview"
   },
   "dependencies": {
