@@ -1,0 +1,59 @@
+## namecheap
+
+Type A Record
+Host iot-basic
+Value 49.12.76.128
+TTL Automatic
+
+```bash
+nslookup iot-basic.portfolio-projects.space
+```
+
+## NGINX
+
+```nginx
+server {
+    server_name iot-basic.portfolio-projects.space;
+
+    location / {
+        proxy_pass http://127.0.0.1:3022;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+    }
+
+    listen 80;
+}
+```
+
+## hetzner
+
+```bash
+cd /var/www
+mkdir iotBasic
+cd iotBasic
+git clone git@github.com:alkisax/MqttFirst.git .
+
+cd /var/www/iotBasic/backend
+npm install
+npm run build
+
+cd /var/www/iotBasic/frontend
+npm install
+nano .env
+# VITE_API_URL=https://iot-basic.portfolio-projects.space
+npm run build
+
+cd /var/www/iotBasic/backend
+pm2 start build/server.js --name iot-basic
+
+nano /etc/nginx/sites-available/iot-basic.portfolio-projects.space
+
+ln -s /etc/nginx/sites-available/iot-basic.portfolio-projects.space /etc/nginx/sites-enabled/
+nginx -t
+systemctl reload nginx
+certbot --nginx -d iot-basic.portfolio-projects.space
+nginx -t && systemctl reload nginx
+curl https://iot-basic.portfolio-projects.space/health
+pm2 save
+
+```
