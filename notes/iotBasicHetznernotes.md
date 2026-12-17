@@ -55,5 +55,5 @@ certbot --nginx -d iot-basic.portfolio-projects.space
 nginx -t && systemctl reload nginx
 curl https://iot-basic.portfolio-projects.space/health
 pm2 save
-
+pm2 restart iot-basic
 ```

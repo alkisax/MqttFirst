@@ -4,8 +4,9 @@
 #include "secrets.h"
 
 // Η IP του υπολογιστή που φιλοξενεί τον Aedes - αργότερα θα αντικαταστήσουμε την IP με ένα domain name:
-const char *mqttServer = "10.46.209.241"; // mobile hotspot
+// const char *mqttServer = "10.46.209.241"; // mobile hotspot
 // const char *mqttServer = "192.168.2.5"; // home wifi
+const char *mqttServer = "iot-basic.portfolio-projects.space"; // hetzner
 const int mqttPort = 1883; // Η θύρα του MQTT broker
 
 WiFiClient wifiClient;               // Διαχειρίζεται την TCP σύνδεση.
