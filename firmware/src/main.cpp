@@ -7,7 +7,7 @@
 // const char *mqttServer = "10.46.209.241"; // mobile hotspot
 // const char *mqttServer = "192.168.2.5"; // home wifi
 const char *mqttServer = "iot-basic.portfolio-projects.space"; // hetzner
-const int mqttPort = 1883; // Η θύρα του MQTT broker
+const int mqttPort = 1883;                                     // Η θύρα του MQTT broker
 
 WiFiClient wifiClient;               // Διαχειρίζεται την TCP σύνδεση.
 PubSubClient mqttClient(wifiClient); // Διαχειρίζεται το πρωτόκολλο MQTT χρησιμοποιώντας την TCP σύνδεση.
@@ -109,7 +109,15 @@ void setup()
     delay(500);
     Serial.print(".");
   }
-
+  
+  // debug συνδεσης
+  // while (WiFi.status() != WL_CONNECTED)
+  // {
+  //   delay(1000);
+  //   Serial.print("WiFi status: ");
+  //   Serial.println(WiFi.status());
+  // }
+  
   Serial.println();
   Serial.println("WiFi connected");
   Serial.println(WiFi.localIP());
@@ -118,7 +126,7 @@ void setup()
 
   mqttClient.setCallback(callback); // Δεν εκτελεί τη συνάρτηση callback εκείνη τη στιγμή. Ενημερώνει τη βιβλιοθήκη PubSubClient ποια συνάρτηση πρέπει να εκτελέσει κάθε φορά που παραλαμβάνει ένα MQTT μήνυμα.
 
-  if (mqttClient.connect("ESP32-01")) // Επιχειρεί σύνδεση στον broker. Το ESP32-01 είναι το μοναδικό Client ID της συσκευής. Εδω οριζουμε πρώτη φορά πως θα λέγετε η συσκευή μας
+  if (mqttClient.connect("ESP32-01", mqttUsername, mqttPassword)) // Επιχειρεί σύνδεση στον broker. Το ESP32-01 είναι το μοναδικό Client ID της συσκευής. Εδω οριζουμε πρώτη φορά πως θα λέγετε η συσκευή μας
   {
     Serial.println("MQTT connected");
     mqttClient.subscribe("esp32/led/builtin");

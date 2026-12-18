@@ -57,3 +57,29 @@ curl https://iot-basic.portfolio-projects.space/health
 pm2 save
 pm2 restart iot-basic
 ```
+
+## one line deploy
+https://iot-basic.portfolio-projects.space
+
+```bash
+ssh root@49.12.76.128
+```
+
+```bash
+cd /var/www/iotBasic \
+&& git pull origin main \
+&& cd backend && npm install && npm run build \
+&& cd ../frontend && npm install && npm run build \
+&& cd ../backend \
+&& pm2 restart iot-basic --update-env \
+&& nginx -t && systemctl reload nginx \
+&& sleep 3 \
+&& curl -f https://iot-basic.portfolio-projects.space/health \
+&& echo \
+&& echo "✓ IoT Basic deploy OK"
+```
+
+```bash
+pm2 flush iot-basic
+pm2 logs iot-basic --lines 50
+```
