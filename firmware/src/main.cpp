@@ -2,14 +2,18 @@
 #include <WiFi.h>
 #include <PubSubClient.h> //- PubSubClient: Χρησιμοποιεί τον wifiClient για να επικοινωνεί μέσω του πρωτοκόλλου MQTT. Αντίστοιχο διαχωρισμό έχουμε και στο backend μεταξύ node:net και Aedes.
 #include "secrets.h"
+#include <WiFiClientSecure.h>
+#include <time.h>
+#include "root_ca.h"
 
 // Η IP του υπολογιστή που φιλοξενεί τον Aedes - αργότερα θα αντικαταστήσουμε την IP με ένα domain name:
 // const char *mqttServer = "10.46.209.241"; // mobile hotspot
 // const char *mqttServer = "192.168.2.5"; // home wifi
 const char *mqttServer = "iot-basic.portfolio-projects.space"; // hetzner
-const int mqttPort = 1883;                                     // Η θύρα του MQTT broker
+const int mqttPort = 8883;                                     // Η θύρα του MQTT broker
 
-WiFiClient wifiClient;               // Διαχειρίζεται την TCP σύνδεση.
+// WiFiClient wifiClient;               // Διαχειρίζεται την TCP σύνδεση.
+WiFiClientSecure wifiClient;
 PubSubClient mqttClient(wifiClient); // Διαχειρίζεται το πρωτόκολλο MQTT χρησιμοποιώντας την TCP σύνδεση.
 
 const int builtInLed = 2;
@@ -83,6 +87,24 @@ void callback(char *topic, byte *payload, unsigned int length)
   }
 }
 
+// Αρχικοποιούμε την ασφαλή σύνδεση TLS
+bool initTls()
+{
+  // Συγχρονίζουμε την ώρα του ESP32 μέσω Internet (NTP)
+  configTime(0, 0, "pool.ntp.org");
+  // Περιμένουμε έως 15 δευτερόλεπτα για τον συγχρονισμό
+  struct tm timeinfo;
+  if (!getLocalTime(&timeinfo, 15000))
+  {
+    Serial.println("Time synchronization failed");
+    return false;
+  }
+
+  // Ορίζουμε την αρχή πιστοποίησης που εμπιστευόμαστε
+  wifiClient.setCACert(rootCA);
+  return true;
+}
+
 void setup()
 {
   Serial.begin(115200);
@@ -109,7 +131,7 @@ void setup()
     delay(500);
     Serial.print(".");
   }
-  
+
   // debug συνδεσης
   // while (WiFi.status() != WL_CONNECTED)
   // {
@@ -117,10 +139,15 @@ void setup()
   //   Serial.print("WiFi status: ");
   //   Serial.println(WiFi.status());
   // }
-  
+
   Serial.println();
   Serial.println("WiFi connected");
   Serial.println(WiFi.localIP());
+
+  if (!initTls())
+  {
+    return;
+  }
 
   mqttClient.setServer(mqttServer, mqttPort);
 

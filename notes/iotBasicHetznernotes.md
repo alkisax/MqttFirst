@@ -56,6 +56,10 @@ nginx -t && systemctl reload nginx
 curl https://iot-basic.portfolio-projects.space/health
 pm2 save
 pm2 restart iot-basic
+
+openssl x509 -in /etc/letsencrypt/live/iot-basic.portfolio-projects.space/chain.pem -noout -subject -issuer
+openssl s_client -connect 127.0.0.1:8883 -servername iot-basic.portfolio-projects.space -verify_hostname iot-basic.portfolio-projects.space -verify_return_error -brief </dev/null
+ufw allow 8883/tcp
 ```
 
 ## one line deploy
