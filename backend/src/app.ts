@@ -5,17 +5,24 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cors from "cors";
 import { broker } from "./mqtt/broker.js";
+import authRoutes from "./login/routes/auth.routes.js";
+import { middleware } from "./login/middleware/verification.middleware.js";
 
 export const app = express();
 
+// Εμπιστευόμαστε τον τοπικό Nginx reverse proxy
+// για την ανάκτηση της πραγματικής IP του χρήστη.
+app.set("trust proxy", "loopback");
+
 app.use(cors());
 app.use(express.json());
+app.use("/auth", authRoutes);
 
 app.get("/health", (_req, res) => {
   res.send("ok");
 });
 
-app.post("/api/mqtt/gpio/:pin", (req, res) => {
+app.post("/api/mqtt/gpio/:pin", middleware.verifyToken, (req, res) => {
   // Παίρνουμε το pin από το URL και την εντολή από το body του HTTP request
   const pin = req.params.pin;
   const { command } = req.body;
