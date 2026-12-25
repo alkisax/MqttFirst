@@ -46,6 +46,11 @@ void setup()
 
 void loop()
 {
+  // βρίσκετε στο wifi_connection. Ελεγχει αν χαθηκε η συνδεση και αν ναι προσπαθεί με ένα loop να την ξαναβάλει
+  reconnectWifi();
+  // και επανασύνδεση για mqtt (βρίσκετε στο mqtt_connection)
+  reconnectMqtt(mqttClient);
+
   // μέθοδος της βιβλιοθήκης PubSubClient. Ελέγχει αν έχουν φτάσει νέα MQTT μηνύματα. Καλεί την callback() όταν παραλαμβάνει ένα μήνυμα. Διατηρεί ενεργή τη σύνδεση με τον broke
   mqttClient.loop();
 }

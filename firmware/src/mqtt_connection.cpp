@@ -2,12 +2,13 @@
 #include "mqtt_connection.h"
 #include "secrets.h"
 #include "pins.h"
+#include <WiFi.h> // την θέλουμε γιατι προσπαθεί να κάνει mqtt reconect αν χαθεί το wifi connection
 
 // Η IP του υπολογιστή που φιλοξενεί τον Aedes - αργότερα θα αντικαταστήσουμε την IP με ένα domain name:
 // const char *mqttServer = "10.46.209.241"; // mobile hotspot
 // const char *mqttServer = "192.168.2.5"; // home wifi
 const char *mqttServer = "iot-basic.portfolio-projects.space"; // hetzner
-const int mqttPort = 8883; // Η θύρα του MQTT broker
+const int mqttPort = 8883;                                     // Η θύρα του MQTT broker
 
 void callback(char *topic, byte *payload, unsigned int length)
 {
@@ -73,7 +74,6 @@ void callback(char *topic, byte *payload, unsigned int length)
   }
 }
 
-
 // Διαχειρίζεται τη σύνδεση στον MQTT broker και τις εγγραφές στα topics.
 void connectMqtt(PubSubClient &mqttClient)
 {
@@ -95,5 +95,28 @@ void connectMqtt(PubSubClient &mqttClient)
   {
     Serial.println("MQTT connection failed");
     Serial.println(mqttClient.state());
+  }
+}
+
+// Ελέγχει αν έχει χαθεί η σύνδεση με τον MQTT broker.
+// Επιχειρεί επανασύνδεση ανά 5 δευτερόλεπτα εφόσον υπάρχει σύνδεση Wi-Fi.
+void reconnectMqtt(PubSubClient &mqttClient)
+{
+  static unsigned long lastAttempt = 0;
+
+  if (WiFi.status() != WL_CONNECTED)
+  {
+    return;
+  }
+
+  if (!mqttClient.connected())
+  {
+    if (millis() - lastAttempt >= 5000)
+    {
+      lastAttempt = millis();
+
+      Serial.println("Reconnecting to MQTT...");
+      connectMqtt(mqttClient);
+    }
   }
 }

@@ -25,3 +25,21 @@ void connectWifi()
   Serial.println("WiFi connected");
   Serial.println(WiFi.localIP());
 }
+
+// Ελέγχει αν έχει χαθεί η σύνδεση Wi-Fi.
+// Αν έχει χαθεί, επιχειρεί επανασύνδεση ανά 5 δευτερόλεπτα.
+void reconnectWifi()
+{
+  static unsigned long lastAttempt = 0;
+
+  if (WiFi.status() != WL_CONNECTED)
+  {
+    if (millis() - lastAttempt >= 5000)
+    {
+      lastAttempt = millis();
+
+      Serial.println("Reconnecting to WiFi...");
+      WiFi.reconnect();
+    }
+  }
+}
