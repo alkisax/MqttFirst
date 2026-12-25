@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" width="920" height="680" font-family="Arial,sans-serif">
+<rect width="920" height="680" fill="#fafafa"/>
+<g fill="#17212d"><text x="30" y="32" font-size="23" font-weight="bold">ESP32 — Dual Relay — E27 12V DC</text><text x="30" y="56" font-size="13">Active LOW · GPIO23 · USB + ανεξάρτητη τροφοδοσία 12V</text></g>
+<!-- ESP32 -->
+<rect x="30" y="190" width="260" height="340" rx="12" fill="#ce3344"/><rect x="94" y="205" width="132" height="310" rx="7" fill="#263238"/>
+<rect x="119" y="217" width="82" height="102" rx="4" fill="#aab3bb"/><path d="M125 231 h12 v-9 h12 v9 h12 v-9 h12 v9 h20" fill="none" stroke="#34434d" stroke-width="3"/><text x="160" y="270" fill="#263238" text-anchor="middle" font-size="16" font-weight="bold">ESP32</text>
+<rect x="140" y="494" width="40" height="30" rx="4" fill="#b9c3cb"/><path d="M160 524 v38" stroke="#333" stroke-width="10"/><text x="160" y="582" text-anchor="middle" font-size="14">USB</text>
+<g fill="#c9a65a" stroke="#111" stroke-width="1">
+<circle cx="103" cy="230" r="4"/>
+<circle cx="103" cy="248" r="4"/>
+<circle cx="103" cy="266" r="4"/>
+<circle cx="103" cy="284" r="4"/>
+<circle cx="103" cy="302" r="4"/>
+<circle cx="103" cy="320" r="4"/>
+<circle cx="103" cy="338" r="4"/>
+<circle cx="103" cy="356" r="4"/>
+<circle cx="103" cy="374" r="4"/>
+<circle cx="103" cy="392" r="4"/>
+<circle cx="103" cy="410" r="4"/>
+<circle cx="103" cy="428" r="4"/>
+<circle cx="103" cy="446" r="4"/>
+<circle cx="103" cy="464" r="4"/>
+<circle cx="103" cy="482" r="4"/>
+<circle cx="217" cy="230" r="4"/>
+<circle cx="217" cy="248" r="4"/>
+<circle cx="217" cy="266" r="4"/>
+<circle cx="217" cy="284" r="4"/>
+<circle cx="217" cy="302" r="4"/>
+<circle cx="217" cy="320" r="4"/>
+<circle cx="217" cy="338" r="4"/>
+<circle cx="217" cy="356" r="4"/>
+<circle cx="217" cy="374" r="4"/>
+<circle cx="217" cy="392" r="4"/>
+<circle cx="217" cy="410" r="4"/>
+<circle cx="217" cy="428" r="4"/>
+<circle cx="217" cy="446" r="4"/>
+<circle cx="217" cy="464" r="4"/>
+<circle cx="217" cy="482" r="4"/>
+</g>
+<g font-size="12" fill="white"><text x="114" y="486">VIN</text><text x="207" y="486" text-anchor="end">3V3</text><text x="207" y="468" text-anchor="end">GND</text><text x="207" y="234" text-anchor="end">D23</text></g>
+<!-- relay -->
+<rect x="420" y="185" width="360" height="260" rx="9" fill="#263238" stroke="#111"/>
+<g fill="#2879bc" stroke="#155486"><rect x="438" y="243" width="155" height="113" rx="5"/><rect x="607" y="243" width="155" height="113" rx="5"/></g>
+<g fill="white" text-anchor="middle" font-size="15"><text x="515" y="290">Relay 1</text><text x="515" y="312">5V</text><text x="685" y="290">Relay 2</text><text x="685" y="312">Unused</text></g>
+<g fill="#377ca5" stroke="#163c53"><rect x="438" y="190" width="155" height="46" rx="3"/><rect x="607" y="190" width="155" height="46" rx="3"/></g>
+<circle cx="464" cy="213" r="10" fill="#d5dce1" stroke="#34434d"/><path d="M458 213 h12" stroke="#555" stroke-width="2"/><circle cx="515" cy="213" r="10" fill="#d5dce1" stroke="#34434d"/><path d="M509 213 h12" stroke="#555" stroke-width="2"/><circle cx="566" cy="213" r="10" fill="#d5dce1" stroke="#34434d"/><path d="M560 213 h12" stroke="#555" stroke-width="2"/><circle cx="633" cy="213" r="10" fill="#d5dce1" stroke="#34434d"/><path d="M627 213 h12" stroke="#555" stroke-width="2"/><circle cx="684" cy="213" r="10" fill="#d5dce1" stroke="#34434d"/><path d="M678 213 h12" stroke="#555" stroke-width="2"/><circle cx="735" cy="213" r="10" fill="#d5dce1" stroke="#34434d"/><path d="M729 213 h12" stroke="#555" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#17212d"><text x="464" y="178">NC</text><text x="515" y="178">COM</text><text x="566" y="178">NO</text><text x="633" y="178">NC</text><text x="684" y="178">COM</text><text x="735" y="178">NO</text></g>
+<!-- contact symbols -->
+<g stroke="#fff" stroke-width="2" fill="none"><path d="M464 239 v-8 h15 M515 239 v-8 l-25 0 M566 239 v-8 h-15"/><path d="M633 239 v-8 h15 M684 239 v-8 l-25 0 M735 239 v-8 h-15"/></g>
+<g fill="#b6bdc2" stroke="#111"><rect x="438" y="386" width="132" height="25" rx="3"/><rect x="594" y="386" width="168" height="25" rx="3"/></g>
+<g fill="#b78d42" stroke="#111"><circle cx="460" cy="398" r="5"/><circle cx="504" cy="398" r="5"/><circle cx="548" cy="398" r="5"/><circle cx="615" cy="398" r="5"/><circle cx="657" cy="398" r="5"/><circle cx="699" cy="398" r="5"/><circle cx="741" cy="398" r="5"/></g><g fill="white" font-size="11" text-anchor="middle"><text x="460" y="429">JD-VCC</text><text x="504" y="429">VCC</text><text x="548" y="429">GND</text><text x="615" y="429">GND</text><text x="657" y="429">IN1</text><text x="699" y="429">IN2</text><text x="741" y="429">VCC</text></g>
+<!-- wiring with white halo for crossings -->
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<path d="M103 482 H76 V605 H460 V398" stroke="#d83232"/>
+<path d="M217 482 H310 V560 H504 V398" stroke="#e1ad00"/>
+<path d="M217 464 H330 V535 H548 V398" stroke="#fafafa" stroke-width="9"/><path d="M217 464 H330 V535 H548 V398" stroke="#27844c"/>
+<path d="M217 230 H350 V510 H657 V398" stroke="#fafafa" stroke-width="9"/><path d="M217 230 H350 V510 H657 V398" stroke="#777"/>
+</g>
+<text x="445" y="470" font-size="12" fill="#17212d">Jumper JD-VCC / VCC αφαιρεμένο</text>
+<!-- supply and lamp -->
+<rect x="305" y="83" width="145" height="70" rx="7" fill="#e5e9ed" stroke="#64748b"/><text x="377" y="105" text-anchor="middle" font-size="14" font-weight="bold">12V DC / 1A</text><text x="377" y="123" text-anchor="middle" font-size="12">Barrel adapter</text><text x="437" y="144" fill="#c62828" font-weight="bold">+</text><text x="315" y="144" fill="#245ba3" font-weight="bold">−</text>
+<g stroke-width="4" fill="none" stroke-linejoin="round"><path d="M443 150 H515 V213" stroke="#d83232"/><path d="M566 213 V91 H818 V139" stroke="#d83232"/><path d="M320 150 V72 H875 V139" stroke="#245ba3"/></g>
+<path d="M802 139 H890 V165 H802 Z" fill="#424b54"/><path d="M817 165 V181 H875 V165" fill="#b0b8bf" stroke="#59636b"/><path d="M818 181 C818 199 786 210 795 246 C802 273 890 273 897 246 C906 210 874 199 874 181 Z" fill="#fff6d2" stroke="#a89b75" stroke-width="2"/><g font-size="12" fill="#17212d" text-anchor="middle"><text x="818" y="130">+</text><text x="875" y="130">−</text><text x="846" y="290">E27 · 12V / 5W</text><text x="846" y="307">κέντρο + / σπείρωμα −</text></g>
+<g fill="#17212d" font-size="13"><text x="30" y="640">Ενδεικτική διάταξη: επιβεβαίωσε NC / COM / NO από τη σήμανση και με πολύμετρο.</text><text x="30" y="660">Μόνο 12V DC στις επαφές ισχύος. Η σειρά των κλεμών δεν έχει επαληθευτεί από τη φωτογραφία.</text></g></svg>
