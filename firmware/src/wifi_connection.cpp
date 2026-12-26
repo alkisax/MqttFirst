@@ -32,7 +32,10 @@ void connectWifi()
   {
     Serial.println("Default WiFi connection failed");
 
+    // Απενεργοποιούμε το WiFi ώστε να αρχικοποιηθεί ξανά χωρίς τα προσωρινά credentials. Επιτρέποντας την επαν-αρχικοποίηση του όταν αναλάβει το WiFiManager. Δεν διαγράφει τα αποθηκευμένα credentials από τη flash.
     WiFi.disconnect();
+    WiFi.mode(WIFI_OFF);
+    delay(500);
 
     if (!connectWifiManager())
     {

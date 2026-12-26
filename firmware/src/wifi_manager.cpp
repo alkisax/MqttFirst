@@ -8,6 +8,9 @@
 // με web interface για την εισαγωγή νέων credentials.
 bool connectWifiManager()
 {
+  // Επιτρέπουμε την αποθήκευση των νέων credentials στη flash.
+  WiFi.persistent(true);
+
   WiFiManager wifiManager;
 
   wifiManager.setConnectTimeout(15);
